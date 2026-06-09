@@ -17,12 +17,26 @@ A Python-based camera calibration tool using OpenCV and chessboard pattern detec
 
 ## Usage
 
-1. Place calibration images (with chessboard pattern) in the `images/` directory
-2. Run the calibration script:
-   ```bash
-   python calibration.py
-   ```
-3. The script will detect chessboard corners and compute camera calibration parameters
+### Step 1: Capture Calibration Images
+Run the image capture script to collect calibration images from your camera:
+```bash
+python getImages.py
+```
+**Instructions:**
+- Press `s` to save an image
+- Press `Esc` to exit the camera feed
+- Ensure the chessboard pattern is visible in each captured image
+- Capture multiple images (at least 10-15) from different angles for better calibration
+
+### Step 2: Run Camera Calibration
+Once you have captured images, run the calibration script to compute camera parameters:
+```bash
+python calibration.py
+```
+The script will:
+- Detect chessboard corners in all captured images
+- Compute the camera matrix and distortion coefficients
+- Save calibration results for later use
 
 ## Features
 
